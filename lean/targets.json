@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031815-E413-SunPrimeFactorCongruenceCountLowerBoundModuloFifteen",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following strict inequality hold for every real number $x\\ge 77$?\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}\\colon k\\le x,\\ 15\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{15}.\n$$",
+          "title": "Sun’s conjecture on the lower bound for prime-factor congruence counts modulo fifteen",
+          "value": "This case asks whether the count of positive integers congruent to their total prime-factor count modulo fifteen stays above the uniform share at every real cutoff from seventy-seven onward."
+        },
+        "zh": {
+          "statement": "对每个实数 $x\\ge 77$，下列严格不等式是否成立？\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}\\colon k\\le x,\\ 15\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{15}.\n$$",
+          "title": "孙智伟关于模十五素因子个数同余计数下界的猜想",
+          "value": "这一项考察从七十七起的每个实数截点，正整数中与其素因子总数模十五同余的个数是否始终严格超过均匀分布所对应的份额。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Page eight, Conjecture One dot Two, the strict lower bound for modulus fifteen and its listed threshold.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed the strict lower bound for modulus fifteen and listed the threshold seventy-seven. The author describes the conjecture as computation-based.",
+        "revision": "2c49c8f1f5f65d1db40570a4669bbb6c96de8850",
+        "sha256": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8"
+      },
+      "state": "preparing",
+      "target_digest": "008dcf962f52020b31f2325eaf668dfc79489480a84274bf3eca55dd17440a13"
+    }
+  }
 }
