@@ -24,6 +24,30 @@
           "value": "这一项考察从七十七起的每个实数截点，正整数中与其素因子总数模十五同余的个数是否始终严格超过均匀分布所对应的份额。"
         }
       },
+      "review": {
+        "boundary_cases": "At seventy-seven the hypothesis already applies. The upper bound includes an integral cutoff and uses its floor at a nonintegral cutoff. One is in the candidate interval and fails the divisibility condition.",
+        "correspondence": {
+          "conclusion": "The real value of the finite count must strictly exceed the real cutoff divided by fifteen.",
+          "correspondence": "The closed interval through the natural floor supplies the candidate integers. Integer divisibility filters the differences, and the finite cardinality is cast to the reals for the strict comparison.",
+          "definitions": "The total number of prime factors counts repetitions, as defined in the abstract. The integer one has no prime factors and is assigned count zero.",
+          "hypotheses": "The cutoff is real and at least seventy-seven. The counted integers are positive and do not exceed that cutoff. The fixed divisor is fifteen.",
+          "reviewer": "site-review-fpeII5f8ouRATEUscdhojJ1HliWZH9jC0t6WgOQZkqU",
+          "scope": "The fixed modulus fifteen case is explicitly posed by Sun with its own numerical threshold. Each other modulus has separate data in the original conjecture.",
+          "source_statement": "Page eight of Zhi-Wei Sun’s October 2016 preprint asks in Conjecture One dot Two whether, for modulus fifteen, the specified count is larger than the cutoff divided by fifteen at every cutoff from seventy-seven onward."
+        },
+        "dependencies": "The proposition uses Mathlib’s real order and division, natural floor, finite interval, prime factor list, integer casts and divisibility, and finite cardinality.",
+        "domains": "The cutoff ranges over the reals. The candidates are positive natural numbers, while the subtraction and divisibility in the predicate take place in the integers.",
+        "evidence": {
+          "audit_sha256": "9cd5215f99bdcc3581892ee523d2b422c12c9f724422e8653c4d4648ab1f0871",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a632bff06dc5bd25308a8c2c1bf3440a7d05d0c5000be7e420aef15b338353a0"
+        },
+        "nonvacuity": "Seventy-seven is an admissible cutoff, and eighteen qualifies there because its three prime factors leave a difference of fifteen.",
+        "preparer": "site-publication-2c49c8f1f5f65d1db40570a4669bbb6c96de8850",
+        "reviewer": "site-review-fpeII5f8ouRATEUscdhojJ1HliWZH9jC0t6WgOQZkqU",
+        "source_sha256": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8",
+        "target_digest": "008dcf962f52020b31f2325eaf668dfc79489480a84274bf3eca55dd17440a13"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "2c49c8f1f5f65d1db40570a4669bbb6c96de8850",
         "sha256": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "008dcf962f52020b31f2325eaf668dfc79489480a84274bf3eca55dd17440a13"
     }
   }

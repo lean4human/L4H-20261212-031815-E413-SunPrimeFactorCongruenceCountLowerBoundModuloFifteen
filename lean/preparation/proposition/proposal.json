@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the following strict inequality hold for every real number $x\\ge 77$?",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, 77 ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mathbb{Z}_{>0}\\colon k\\le x",
+      "id": "counting-domain",
+      "lean_fragment": "Finset.Icc 1 (Nat.floor x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $k$, let $\\Omega(k)$ be the total number of prime factors of $k$, counted with multiplicity. In particular, $\\Omega(1)=0$.",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "(Nat.primeFactorsList k).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "15\\mid\\bigl(k-\\Omega(k)\\bigr)",
+      "id": "modulo-fifteen-filter",
+      "lean_fragment": "(15 : ℤ) ∣ (k : ℤ) - ((Nat.primeFactorsList k).length : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}\\colon k\\le x,\\ 15\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{15}.",
+      "id": "strict-real-comparison",
+      "lean_fragment": "x / 15 <\n      (((Finset.Icc 1 (Nat.floor x)).filter\n        (fun k : ℕ => (15 : ℤ) ∣ (k : ℤ) - ((Nat.primeFactorsList k).length : ℤ))).card : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2c49c8f1f5f65d1db40570a4669bbb6c96de8850",
+  "reading": {
+    "en": {
+      "contribution": "The registration isolates Sun’s explicitly listed modulus fifteen case and expresses its inclusive real cutoff, prime factors counted with multiplicity, and strict lower bound as a finite count.",
+      "credit": "Zhi-Wei Sun posed this case and specified the cutoff in Conjecture One dot Two on page eight of the cited October 2016 version of On a Pair of Zeta Functions.",
+      "motivation": "Sun used computations to ask whether positive integers congruent to their total prime factor count modulo fifteen always occur more often than the uniform share at every real cutoff from seventy-seven onward.",
+      "statement": "Does the following strict inequality hold for every real number $x\\ge 77$?\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}\\colon k\\le x,\\ 15\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{15}.\n$$",
+      "title": "Sun’s conjecture on the lower bound for prime-factor congruence counts modulo fifteen"
+    },
+    "zh": {
+      "contribution": "本登记单列原文明确给出起点的模十五情形，采用有限集合计数，保留实数截点及其闭端点、素因子的重数和严格下界。",
+      "credit": "孙智伟在所引二〇一六年十月版《一对泽塔函数》第八页的猜想一点二提出此项，并列出七十七为起点。",
+      "motivation": "孙智伟根据计算提出疑问。从七十七起的每个实数截点，和自身素因子总数模十五同余的正整数个数是否始终超过均匀分布下的份额？",
+      "statement": "对每个实数 $x\\ge 77$，下列严格不等式是否成立？\n\n$$\n\\#\\bigl\\{k\\in\\mathbb{Z}_{>0}\\colon k\\le x,\\ 15\\mid\\bigl(k-\\Omega(k)\\bigr)\\bigr\\}>\\frac{x}{15}.\n$$",
+      "title": "孙智伟关于模十五素因子个数同余计数下界的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031815-E413-SunPrimeFactorCongruenceCountLowerBoundModuloFifteen",
+  "review_scope": {
+    "boundary_cases": "At seventy-seven the hypothesis already applies. The upper bound includes an integral cutoff and uses its floor at a nonintegral cutoff. One is in the candidate interval and fails the divisibility condition.",
+    "correspondence": {
+      "conclusion": "The real value of the finite count must strictly exceed the real cutoff divided by fifteen.",
+      "correspondence": "The closed interval through the natural floor supplies the candidate integers. Integer divisibility filters the differences, and the finite cardinality is cast to the reals for the strict comparison.",
+      "definitions": "The total number of prime factors counts repetitions, as defined in the abstract. The integer one has no prime factors and is assigned count zero.",
+      "hypotheses": "The cutoff is real and at least seventy-seven. The counted integers are positive and do not exceed that cutoff. The fixed divisor is fifteen.",
+      "reviewer": "site-review-fpeII5f8ouRATEUscdhojJ1HliWZH9jC0t6WgOQZkqU",
+      "scope": "The fixed modulus fifteen case is explicitly posed by Sun with its own numerical threshold. Each other modulus has separate data in the original conjecture.",
+      "source_statement": "Page eight of Zhi-Wei Sun’s October 2016 preprint asks in Conjecture One dot Two whether, for modulus fifteen, the specified count is larger than the cutoff divided by fifteen at every cutoff from seventy-seven onward."
+    },
+    "dependencies": "The proposition uses Mathlib’s real order and division, natural floor, finite interval, prime factor list, integer casts and divisibility, and finite cardinality.",
+    "domains": "The cutoff ranges over the reals. The candidates are positive natural numbers, while the subtraction and divisibility in the predicate take place in the integers.",
+    "nonvacuity": "Seventy-seven is an admissible cutoff, and eighteen qualifies there because its three prime factors leave a difference of fifteen.",
+    "preparer": "site-publication-2c49c8f1f5f65d1db40570a4669bbb6c96de8850",
+    "reviewer": "site-review-fpeII5f8ouRATEUscdhojJ1HliWZH9jC0t6WgOQZkqU",
+    "source_sha256": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8",
+    "target_digest": "008dcf962f52020b31f2325eaf668dfc79489480a84274bf3eca55dd17440a13"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two, the strict lower bound for modulus fifteen and its listed threshold.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the strict lower bound for modulus fifteen and listed the threshold seventy-seven. The author describes the conjecture as computation-based.",
+    "revision": "2c49c8f1f5f65d1db40570a4669bbb6c96de8850",
+    "sha256": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8"
+  },
+  "source_digest": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8",
+  "sources": {
+    "README.md": {
+      "sha256": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 77 ≤ x →\n    x / 15 <\n      (((Finset.Icc 1 (Nat.floor x)).filter\n        (fun k : ℕ => (15 : ℤ) ∣ (k : ℤ) - ((Nat.primeFactorsList k).length : ℤ))).card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "008dcf962f52020b31f2325eaf668dfc79489480a84274bf3eca55dd17440a13"
+  },
+  "target_id": "proposition"
+}
