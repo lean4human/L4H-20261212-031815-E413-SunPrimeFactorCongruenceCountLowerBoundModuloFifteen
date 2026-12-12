@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The endpoint seventy-seven is included, and the inequality also applies to noninteger cutoffs above that endpoint.",
+      "clause": "real-cutoff",
+      "conclusion": "Every admissible cutoff must satisfy the strict lower bound written as the consequent of the implication.",
+      "definitions": "The cutoff is the real upper limit for counting positive integers and the numerator of the lower bound.",
+      "dependencies": "This clause uses the real number type, order, and implication and requires no assertion about the counting function.",
+      "hypotheses": "The positive branch of Conjecture One dot Two lists seventy-seven for modulus fifteen, so the implication starts at that cutoff.",
+      "nonvacuity": "The cutoff seventy-seven satisfies the hypothesis, so the universal assertion has at least one admissible argument.",
+      "quantifiers": "The source asks for the inequality at every real cutoff, which the universal quantifier over the reals expresses.",
+      "scope_and_credit": "The displayed threshold is explicitly assigned to modulus fifteen by Zhi-Wei Sun on page eight of the cited version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval includes one and includes the cutoff when it is integral. At a noninteger cutoff it stops at its floor.",
+      "clause": "counting-domain",
+      "conclusion": "The closed finite interval supplies exactly the eligible integers to the divisibility filter used in the final count.",
+      "definitions": "A positive integer is represented by a natural number starting at one, and the floor gives the greatest integer at most the cutoff.",
+      "dependencies": "This clause uses the natural floor and the closed finite interval from Mathlib, interpreted under the lower bound on the cutoff.",
+      "hypotheses": "The real cutoff is at least seventy-seven, so its natural floor represents the ordinary integer floor without truncation at zero.",
+      "nonvacuity": "The interval contains one and seventy-seven at the least admissible cutoff, so it has genuine candidates for filtering.",
+      "quantifiers": "For each admitted real cutoff the finite interval enumerates exactly the candidate natural numbers individually.",
+      "scope_and_credit": "This is Sun’s positive-integer counting domain on page eight, with the counting variable renamed to distinguish it from the fixed modulus.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prime factor list of one is empty and has length zero, as specified by the frozen manuscript.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The length supplies the prime factor count that is cast to the integers and subtracted in the congruence condition.",
+      "definitions": "The length of the prime factor list counts every factor occurrence, so repeated factors contribute with their multiplicities.",
+      "dependencies": "This clause relies on Mathlib’s natural-number prime factor list and ordinary list length as its factor count.",
+      "hypotheses": "The finite interval starts at one, which keeps each factor count within the manuscript’s domain of positive integers.",
+      "nonvacuity": "For example, the factorization of eighteen contains two copies of three and one copy of two, giving a count of three.",
+      "quantifiers": "The prime factor count is evaluated for each positive integer supplied by the finite interval at the chosen cutoff.",
+      "scope_and_credit": "The definition is the total prime factor count in Sun’s abstract, with the value at one supplied by the empty factorization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the prime factor count is zero, so the integer difference is one and the filter excludes that candidate.",
+      "clause": "modulo-fifteen-filter",
+      "conclusion": "A candidate is counted precisely when its integer difference is divisible by fifteen, the same condition used in the manuscript.",
+      "definitions": "Both the integer being counted and its prime factor count are interpreted as integers before their difference is taken.",
+      "dependencies": "This clause uses integer casts, subtraction, and divisibility, which express the source predicate directly.",
+      "hypotheses": "The divisor is fixed at fifteen by the chosen case, and the filter is applied only within the positive interval.",
+      "nonvacuity": "Eighteen has three prime factors counted with multiplicity, so its difference is fifteen and it qualifies at every admissible cutoff.",
+      "quantifiers": "The congruence is a membership predicate on each positive integer in the interval and uses the same fixed divisor throughout.",
+      "scope_and_credit": "The divisibility condition specializes Sun’s general expression on page eight to the explicitly listed modulus fifteen case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality fails the asserted strict comparison, including at the endpoint and at any other admissible real cutoff.",
+      "clause": "strict-real-comparison",
+      "conclusion": "The source places the count strictly above the quotient. The Lean expression places the quotient strictly below the same count.",
+      "definitions": "Finite cardinality gives a natural number, which is cast to the reals before comparison with the cutoff divided by fifteen.",
+      "dependencies": "This clause uses finite set filtering and cardinality, a natural-to-real cast, real division, and strict real order.",
+      "hypotheses": "The count uses positive integers through the closed cutoff and includes only those passing the fixed modulus fifteen predicate.",
+      "nonvacuity": "The comparison uses actual finite counts and a positive quotient. At the first cutoff, the interval and its filtered subset both contain elements.",
+      "quantifiers": "The inequality compares the count and the real quotient separately at each real cutoff admitted by the universal claim.",
+      "scope_and_credit": "The strict greater-than direction is the branch Sun assigns to modulus fifteen in Conjecture One dot Two. The original conjecture is credited to Sun.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a632bff06dc5bd25308a8c2c1bf3440a7d05d0c5000be7e420aef15b338353a0",
+  "repository": "lean4human/L4H-20261212-031815-E413-SunPrimeFactorCongruenceCountLowerBoundModuloFifteen",
+  "reviewer_operation": "site-review-fpeII5f8ouRATEUscdhojJ1HliWZH9jC0t6WgOQZkqU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the abstract and page eight of Sun’s cited version. The modulus fifteen is in the strict lower bound branch and the displayed threshold is seventy-seven. The frozen statement preserves the universal real cutoff, the counting interval of positive integers, the prime factor count with multiplicity, the divisibility condition, and the strict comparison with the cutoff divided by fifteen. The neighboring eventual question and the remark on modulus nineteen have separate scopes.",
+  "source_digest": "708454011680fdf9c4267767dbc34806c9740b36fa675c202c71ff9be979ebe8",
+  "target_id": "proposition"
+}
